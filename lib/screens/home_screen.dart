@@ -371,16 +371,32 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               const SizedBox(height: 28),
 
               // ── Buttons ────────────────────────────────────────────────────
-              CupertinoButton.filled(
-                onPressed: _isRunning ? null : _startTimer,
-                child: const Text('Bắt đầu'),
-              ),
-              CupertinoButton.filled(
-                onPressed: _isRunning ? _stopTimer : null,
-                color: _isRunning
-                    ? CupertinoColors.systemRed
-                    : CupertinoColors.quaternarySystemFill,
-                child: const Text('Dừng'),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Column(
+                  children: [
+                    SizedBox(
+                      width: 220,
+                      child: CupertinoButton.filled(
+                        onPressed: _isRunning ? null : _startTimer,
+                        child: const Text('Bắt đầu'),
+                      ),
+                    ),
+
+                    const SizedBox(height: 10), // 👈 khoảng cách đẹp
+
+                    SizedBox(
+                      width: 220,
+                      child: CupertinoButton.filled(
+                        onPressed: _isRunning ? _stopTimer : null,
+                        color: _isRunning
+                            ? CupertinoColors.systemRed
+                            : CupertinoColors.quaternarySystemFill,
+                        child: const Text('Dừng'),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
