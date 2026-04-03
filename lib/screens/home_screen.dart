@@ -21,7 +21,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   bool _isRunning = false;
 
   static const _fadeOptions = [0, 15, 30, 60];
-  static const _fadeLabels = ['Không', '15s', '30s', '60s'];
+  static const _fadeLabels = ['Off', '15s', '30s', '60s'];
 
   static const _prefHour = 'last_selected_hour';
   static const _prefMinute = 'last_selected_minute';
@@ -115,7 +115,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     setState(() {
       _isRunning = snapshot.isRunning;
       _remaining = snapshot.remainingSeconds;
-      if (_fadeOptions.contains(snapshot.fadeSeconds)) {
+      if (snapshot.isRunning && _fadeOptions.contains(snapshot.fadeSeconds)) {
         _fadeSeconds = snapshot.fadeSeconds;
       }
     });
@@ -217,7 +217,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
     return CupertinoPageScaffold(
       navigationBar: CupertinoNavigationBar(
-        middle: const Text('Sleep Timer'),
         trailing: CupertinoButton(
           padding: EdgeInsets.zero,
           onPressed: appState?.toggleDarkMode,
@@ -259,7 +258,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      'Đang chạy nền',
+                      'Running in background',
                       style: TextStyle(fontSize: 13, color: labelColor),
                     ),
                   ],
@@ -281,7 +280,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       Column(
                         children: [
                           Text(
-                            'Giờ',
+                            'Hours',
                             style: TextStyle(fontSize: 13, color: labelColor),
                           ),
                           _buildPicker(
@@ -307,7 +306,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       Column(
                         children: [
                           Text(
-                            'Phút',
+                            'Minutes',
                             style: TextStyle(fontSize: 13, color: labelColor),
                           ),
                           _buildPicker(
@@ -340,7 +339,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Fade out nhạc',
+                        'Music fade out',
                         style: TextStyle(fontSize: 14, color: labelColor),
                       ),
                       const SizedBox(height: 12),
@@ -379,7 +378,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       width: 220,
                       child: CupertinoButton.filled(
                         onPressed: _isRunning ? null : _startTimer,
-                        child: const Text('Bắt đầu'),
+                        child: const Text('Start'),
                       ),
                     ),
 
@@ -392,7 +391,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         color: _isRunning
                             ? CupertinoColors.systemRed
                             : CupertinoColors.quaternarySystemFill,
-                        child: const Text('Dừng'),
+                        child: const Text('Stop'),
                       ),
                     ),
                   ],
